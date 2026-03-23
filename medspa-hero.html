@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Judy | Booking System - More Booked Appointments for Med Spas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ── EXIT-INTENT MODAL ── -->
+    <div
+      id="exit-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-headline">
+      <div id="exit-modal">
+        <button class="modal-close" id="modal-close-btn" aria-label="Close">
+          &times;
+        </button>
+        <div id="exit-modal-form-view">
+          <p class="modal-label">Before you go</p>
+          <h2 class="modal-headline" id="modal-headline">Get a free booking breakdown</h2>
+          <p class="modal-body">
+            Leave your details and we'll send you a clear breakdown of where med spa
+            enquiries typically get lost — and what a structured system does differently.
+          </p>
+          <input
+            class="modal-field"
+            id="modal-name"
+            type="text"
+            placeholder="Your name"
+            autocomplete="name" />
+          <input
+            class="modal-field"
+            id="modal-email"
+            type="email"
+            placeholder="Your email address"
+            autocomplete="email" />
+          <button class="modal-submit" id="modal-submit-btn">
+            Send me the breakdown
+          </button>
+          <p class="modal-reassurance">No spam. No pressure. Unsubscribe any time.</p>
+        </div>
+        <div id="exit-modal-success">
+          <div class="success-icon">✓</div>
+          <p>Got it. We'll be in touch shortly with your breakdown.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FLOATING CTA ── -->
+    <a
+      id="floating-cta"
+      href="https://calendly.com/judy-strategist/free-booking-audit"
+      target="_blank"
+      rel="noopener">
+      Book Audit
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+        <path
+          d="M3 8H13M13 8L9 4M13 8L9 12"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </a>
+
+    <!-- NAV -->
+    <nav>
+      <span class="nav-logo">Judy | Booking System</span>
+      <a
+        href="https://calendly.com/judy-strategist/free-booking-audit"
+        class="nav-cta smooth-scroll"
+        >Free Booking Audit</a
+      >
+    </nav>
+
+    <!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+    <section class="hero-section">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-16 pt-28 pb-20">
+        <div class="hero-inner flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+          <div class="flex-1 max-w-xl">
+            <div class="section-label section-label--dark fade-in delay-1">
+              Conversion Systems for Gold Coast Med Spas
+            </div>
+
+            <h1 class="headline mt-6 mb-6 fade-in delay-2">
+              Gold Coast med spas are<br />
+              generating enquiries.<br />
+              <span class="highlight">Most of them are never turning into revenue.</span>
+            </h1>
+
+            <p class="subheadline mb-8 fade-in delay-3">
+              The problem is not demand. It is what happens after someone reaches out.<br /><br />
+              Without a clear follow-up process, leads sit, interest drops, and bookings
+              never happen.<br /><br />
+              We build systems that make sure every enquiry is followed up and turned into
+              a booked appointment.
+            </p>
+
+            <div
+              class="flex flex-col sm:flex-row w-full sm:w-auto gap-4 mb-3 fade-in delay-4">
+              <a
+                href="https://calendly.com/judy-strategist/free-booking-audit"
+                target="_blank"
+                rel="noopener"
+                class="btn-primary cta-btn">
+                Book Free Audit
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M3 8H13M13 8L9 4M13 8L9 12"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a
+                href="https://wa.me/2347017614351?text=Hi%2C%20I%20came%20across%20your%20booking%20system%20page.%20I%E2%80%99d%20like%20to%20ask%20a%20quick%20question."
+                target="_blank"
+                rel="noopener"
+                class="btn-secondary wa-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                Message on WhatsApp
+              </a>
+            </div>
+
+            <p class="cta-micro fade-in delay-4">
+              Takes 15 minutes. Walk away with clear next steps.
+            </p>
+
+            <div class="proof-strip mt-8 fade-in delay-5">
+              <div class="proof-item">
+                <span class="proof-dot"></span>Built for Gold Coast med spas
+              </div>
+              <div class="proof-item">
+                <span class="proof-dot"></span>Turns enquiries into booked appointments
+              </div>
+              <div class="proof-item">
+                <span class="proof-dot"></span>No lock-in contracts
+              </div>
+            </div>
+          </div>
+
+          <!-- Insight cards -->
+          <div
+            class="hero-right flex-shrink-0 w-full max-w-xs flex flex-col gap-5 fade-in delay-6">
+            <div class="stat-card">
+              <div class="stat-title">Enquiries go cold fast</div>
+              <div class="stat-body">
+                Most leads lose interest within the first day or two — not because they
+                moved on, but because nobody followed up while they were still warm.
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-title">Manual follow-up doesn't scale</div>
+              <div class="stat-body">
+                When follow-up depends on staff memory or spare time, it's inconsistent.
+                Bookings get missed not because the offer is wrong — but because the
+                process isn't there.
+              </div>
+            </div>
+            <div
+              class="stat-card"
+              style="background: var(--deep); border-color: transparent">
+              <div class="stat-title" style="color: var(--cream)">
+                A system changes that
+              </div>
+              <div class="stat-body" style="color: #7a5c3e">
+                Automated follow-up runs the same way every time — no gaps, no dropped
+                leads, no relying on someone to remember to send that message.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     WHERE BOOKINGS ARE LOST — NUMBERS
+══════════════════════════════════════ -->
+    <section class="numbers-section">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-20 md:py-28">
+        <div class="max-w-2xl mb-12">
+          <div class="section-label section-label--dark mb-6">
+            Where bookings are lost
+          </div>
+          <h2 class="section-headline">
+            Small gaps in follow-up create large revenue leaks
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="stat-card reveal">
+            <div class="stat-title">Most leads decide quickly</div>
+            <div class="stat-body">
+              The majority of enquiries either book or disengage within the first 24–48
+              hours. Speed of response is not optional.
+            </div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-title">One missed follow-up is often the end</div>
+            <div class="stat-body">
+              If a lead does not hear back or gets no second touch-point, they rarely come
+              back on their own. The moment passes.
+            </div>
+          </div>
+          <div
+            class="stat-card reveal"
+            style="background: var(--deep); border-color: transparent">
+            <div class="stat-title" style="color: var(--cream)">
+              This compounds weekly
+            </div>
+            <div class="stat-body" style="color: #7a5c3e">
+              A few missed enquiries per day turns into dozens of lost bookings each
+              month. Small process failures become significant revenue gaps.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     PROBLEM AGITATION
+══════════════════════════════════════ -->
+    <section class="problem-section">
+      <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-24 md:py-32">
+        <div class="max-w-2xl mb-14">
+          <div class="section-label section-label--light mb-6">
+            What's actually happening
+          </div>
+          <h2 class="problem-headline">
+            You're not short on enquiries.<br />
+            You're losing them after they come in.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 mb-14">
+          <div class="scenario-block">
+            <p class="scenario-title">The DM that never got a reply</p>
+            <p class="scenario-body">
+              Someone messages your Instagram asking about pricing.<br />
+              It gets seen. Then buried.<br />
+              By the time anyone replies, it's been two days.<br />
+              They've already booked somewhere else.
+              <span class="scenario-sting"
+                >That wasn't just a missed message. That was a booked treatment that never
+                happened.</span
+              >
+            </p>
+          </div>
+          <div class="scenario-block">
+            <p class="scenario-title">The follow-up that nobody sent</p>
+            <p class="scenario-body">
+              A client enquires. You respond same day.<br />
+              They say they're interested but need to think about it.<br />
+              You make a mental note to follow up Friday.<br />
+              Friday comes. Nobody sends anything.<br />
+              That lead is now cold.
+            </p>
+          </div>
+          <div class="scenario-block">
+            <p class="scenario-title">The front desk that's already at capacity</p>
+            <p class="scenario-body">
+              Your receptionist is managing walk-ins, phones, and bookings
+              simultaneously.<br />
+              Chasing last week's enquiries isn't being skipped on purpose.<br />
+              There's just no process to make sure it actually happens.
+            </p>
+          </div>
+          <div class="scenario-block">
+            <p class="scenario-title">The lead who needed one more nudge</p>
+            <p class="scenario-body">
+              Some people enquire once and go quiet.<br />
+              Not because they lost interest —<br />
+              but because they expected you to guide them to the next step.<br />
+              Without a follow-up sequence, there is no next step.
+            </p>
+          </div>
+        </div>
+
+        <div class="problem-close max-w-2xl">
+          <p>
+            <strong
+              >This isn't a marketing problem. And it's not a staffing problem.</strong
+            ><br />It's a systems problem.
+          </p>
+          <p style="margin-top: 14px">
+            When follow-up depends on memory, it will always be inconsistent.<br />
+            <em>And inconsistent follow-up is where booked appointments get lost.</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     THE SYSTEM — HOW IT WORKS
+══════════════════════════════════════ -->
+    <section class="system-section">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-24 md:py-32">
+        <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
+          <div class="flex-1 max-w-lg lg:sticky lg:top-20">
+            <div class="section-label section-label--dark mb-6">How it works</div>
+            <h2 class="section-headline mb-6">
+              A simple system that turns enquiries into booked appointments
+            </h2>
+            <p class="system-intro">
+              This is not about sending more messages.<br />
+              It is about having a structured path from enquiry to booking.<br /><br />
+              Every step is designed to remove delay, reduce drop-off, and guide the
+              client toward a confirmed appointment without relying on staff memory.
+            </p>
+          </div>
+
+          <div class="flex-1 max-w-md flex flex-col">
+            <div class="step-block reveal">
+              <div class="step-number">01</div>
+              <div class="step-content">
+                <p class="step-title">Capture</p>
+                <p class="step-body">
+                  Every enquiry is captured and tracked the moment it comes in — no missed
+                  messages, no lost leads.
+                </p>
+              </div>
+            </div>
+            <div
+              style="
+                height: 28px;
+                width: 1px;
+                background: var(--sand);
+                margin: 8px 0 8px 18px;
+              "></div>
+            <div class="step-block reveal">
+              <div class="step-number">02</div>
+              <div class="step-content">
+                <p class="step-title">Respond</p>
+                <p class="step-body">
+                  Leads get an immediate, structured response that guides them toward the
+                  next step while interest is still high.
+                </p>
+              </div>
+            </div>
+            <div
+              style="
+                height: 28px;
+                width: 1px;
+                background: var(--sand);
+                margin: 8px 0 8px 18px;
+              "></div>
+            <div class="step-block reveal">
+              <div class="step-number">03</div>
+              <div class="step-content">
+                <p class="step-title">Follow-up</p>
+                <p class="step-body">
+                  If they don't book right away, the system follows up automatically —
+                  consistently, without gaps.
+                </p>
+              </div>
+            </div>
+            <div
+              style="
+                height: 28px;
+                width: 1px;
+                background: var(--sand);
+                margin: 8px 0 8px 18px;
+              "></div>
+            <div class="step-block reveal">
+              <div class="step-number">04</div>
+              <div class="step-content">
+                <p class="step-title">Convert</p>
+                <p class="step-body">
+                  Clear next steps and booking prompts turn interested leads into
+                  confirmed appointments.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     WHAT THIS FIXES
+══════════════════════════════════════ -->
+    <section class="fixes-section">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-24 md:py-28">
+        <div class="max-w-2xl mb-12">
+          <div class="section-label section-label--dark mb-6">What changes</div>
+          <h2 class="section-headline">What this system actually fixes</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+          <div class="fix-block reveal">
+            <p class="fix-title">No more delayed responses</p>
+            <p class="fix-body">
+              Every enquiry is acknowledged immediately while interest is still high. The
+              first response no longer depends on when someone happens to check their
+              messages.
+            </p>
+          </div>
+          <div class="fix-block reveal">
+            <p class="fix-title">No more forgotten follow-ups</p>
+            <p class="fix-body">
+              The system continues the conversation automatically when a lead does not
+              book. Nothing gets lost because nobody remembered to send a message.
+            </p>
+          </div>
+          <div class="fix-block reveal">
+            <p class="fix-title">No more relying on staff memory</p>
+            <p class="fix-body">
+              Follow-up happens whether the front desk is busy or not. The process runs
+              independently of how full the appointment book is that day.
+            </p>
+          </div>
+          <div class="fix-block reveal">
+            <p class="fix-title">No more silent drop-offs</p>
+            <p class="fix-body">
+              Leads are guided step-by-step until they either book or clearly opt out.
+              There is no more ambiguity about where a lead stands.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     OFFER BREAKDOWN
+══════════════════════════════════════ -->
+    <section class="offer-section">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-24 md:py-32">
+        <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
+          <div class="flex-1 max-w-lg">
+            <div class="section-label section-label--dark mb-6">What you get</div>
+            <h2 class="section-headline mb-5">
+              A complete booking flow<br />built for your clinic
+            </h2>
+            <p
+              style="
+                font-size: 0.95rem;
+                color: #5a4535;
+                line-height: 1.7;
+                max-width: 420px;
+              ">
+              This is a booking system, not just a page.<br />
+              Everything is built around one outcome: turning incoming enquiries into
+              scheduled treatments.
+            </p>
+          </div>
+
+          <div class="flex-1 max-w-md">
+            <div class="offer-item reveal">
+              <div class="offer-check">
+                <svg viewBox="0 0 10 10" fill="none" style="width: 9px; height: 9px">
+                  <path
+                    d="M2 5L4.2 7.5L8 3"
+                    stroke="#F9F5F0"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div>
+                <p class="offer-item-text">High-converting landing page</p>
+                <p class="offer-note">
+                  Built to turn visitors into enquiries, not just show up online.
+                </p>
+              </div>
+            </div>
+            <div class="offer-item reveal">
+              <div class="offer-check">
+                <svg viewBox="0 0 10 10" fill="none" style="width: 9px; height: 9px">
+                  <path
+                    d="M2 5L4.2 7.5L8 3"
+                    stroke="#F9F5F0"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div>
+                <p class="offer-item-text">Structured follow-up system</p>
+                <p class="offer-note">
+                  Automated sequences that keep leads warm without manual effort.
+                </p>
+              </div>
+            </div>
+            <div class="offer-item reveal">
+              <div class="offer-check">
+                <svg viewBox="0 0 10 10" fill="none" style="width: 9px; height: 9px">
+                  <path
+                    d="M2 5L4.2 7.5L8 3"
+                    stroke="#F9F5F0"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div>
+                <p class="offer-item-text">Booking flow optimization</p>
+                <p class="offer-note">
+                  Remove friction between interest and a confirmed appointment.
+                </p>
+              </div>
+            </div>
+            <div class="offer-item reveal">
+              <div class="offer-check">
+                <svg viewBox="0 0 10 10" fill="none" style="width: 9px; height: 9px">
+                  <path
+                    d="M2 5L4.2 7.5L8 3"
+                    stroke="#F9F5F0"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div>
+                <p class="offer-item-text">
+                  WhatsApp integration
+                  <span style="font-weight: 400; color: #9a7a60">(optional)</span>
+                </p>
+                <p class="offer-note">Meet clients where they already are.</p>
+              </div>
+            </div>
+            <div class="offer-item reveal">
+              <div class="offer-check">
+                <svg viewBox="0 0 10 10" fill="none" style="width: 9px; height: 9px">
+                  <path
+                    d="M2 5L4.2 7.5L8 3"
+                    stroke="#F9F5F0"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div>
+                <p class="offer-item-text">Fast setup and deployment</p>
+                <p class="offer-note">
+                  Up and running quickly — not a months-long build project.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     POSITIONING — BUILT FOR REAL CLINICS
+══════════════════════════════════════ -->
+    <section class="positioning-section">
+      <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-24 md:py-32">
+        <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
+          <div class="flex-shrink-0 max-w-sm">
+            <div class="section-label section-label--light mb-6">
+              Built for real clinics
+            </div>
+            <h2 class="section-headline section-headline--light">
+              Designed around how med spas actually operate
+            </h2>
+          </div>
+
+          <div class="flex-1 max-w-lg pt-1">
+            <div class="positioning-divider" style="margin-top: 0"></div>
+            <p class="positioning-body">
+              This system is built around the real day-to-day inside a clinic — busy front
+              desks, missed messages, and inconsistent follow-up.
+            </p>
+            <p class="positioning-body" style="margin-top: 16px">
+              It doesn't rely on perfect staff behavior. It works alongside your current
+              workflow to make sure leads are handled properly without adding more
+              pressure to your team.
+            </p>
+            <div class="positioning-divider"></div>
+            <div class="flex flex-col gap-5">
+              <div class="flex items-start gap-4">
+                <div
+                  style="
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: var(--bark);
+                    flex-shrink: 0;
+                    margin-top: 7px;
+                  "></div>
+                <p style="font-size: 0.88rem; color: #7a5c3e; line-height: 1.7">
+                  Works with your existing tools — no need to rebuild your entire
+                  operation.
+                </p>
+              </div>
+              <div class="flex items-start gap-4">
+                <div
+                  style="
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: var(--bark);
+                    flex-shrink: 0;
+                    margin-top: 7px;
+                  "></div>
+                <p style="font-size: 0.88rem; color: #7a5c3e; line-height: 1.7">
+                  Built specifically for Gold Coast med spas — not a generic CRM template.
+                </p>
+              </div>
+              <div class="flex items-start gap-4">
+                <div
+                  style="
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: var(--bark);
+                    flex-shrink: 0;
+                    margin-top: 7px;
+                  "></div>
+                <p style="font-size: 0.88rem; color: #7a5c3e; line-height: 1.7">
+                  The goal is simple: make sure no enquiry falls through the cracks again.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     CREDIBILITY — WHY THIS WORKS
+══════════════════════════════════════ -->
+    <section class="credibility-section">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-24 md:py-28">
+        <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
+          <div class="flex-shrink-0 max-w-xs">
+            <div class="section-label section-label--dark mb-6">Why this works</div>
+            <h2 class="credibility-headline">
+              Built around how med spa enquiries actually behave
+            </h2>
+          </div>
+
+          <div class="flex-1 max-w-lg">
+            <div
+              style="
+                width: 40px;
+                height: 1px;
+                background: var(--clay);
+                margin-bottom: 28px;
+              "></div>
+            <p class="credibility-body">
+              Most systems fail because they assume perfect follow-up.
+            </p>
+            <p class="credibility-body" style="margin-top: 16px">
+              In reality, clinics are busy, messages get missed, and leads lose momentum.
+              This system is built around that reality.
+            </p>
+            <p class="credibility-body" style="margin-top: 16px">
+              It removes reliance on timing, memory, and manual effort — and replaces it
+              with a consistent process that runs every time, regardless of how busy the
+              clinic is.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     FINAL CTA
+══════════════════════════════════════ -->
+    <section class="final-cta-section" id="audit">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-28 md:py-36">
+        <div class="max-w-2xl">
+          <div class="section-label section-label--dark mb-8">Ready to start</div>
+          <h2 class="final-cta-headline mb-6">
+            If you're already getting enquiries,<br />the problem is not traffic
+          </h2>
+          <p class="final-cta-sub mb-10">
+            The opportunity is in what happens after someone reaches out.<br /><br />
+            We will show you where bookings are being lost and what to fix.
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="https://calendly.com/judy-strategist/free-booking-audit"
+              target="_blank"
+              rel="noopener"
+              class="btn-primary cta-btn">
+              Book Free Audit
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M3 8H13M13 8L9 4M13 8L9 12"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/2347017614351?text=Hi%2C%20I%20came%20across%20your%20booking%20system%20page.%20I%E2%80%99d%20like%20to%20ask%20a%20quick%20question."
+              target="_blank"
+              rel="noopener"
+              class="btn-secondary wa-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+              Message on WhatsApp
+            </a>
+          </div>
+          <p class="reassurance">
+            No pressure. No commitment. Just a clear breakdown of where your current
+            process is leaking bookings.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+      <span class="footer-logo">Judy | Booking System</span>
+      <span class="footer-note"
+        >© <span class="footer-note_date">2025</span> Judy | Booking System. Gold Coast,
+        Australia.</span
+      >
+    </footer>
+
+    <!-- ════════════════════════════════════════════════════
+     JAVASCRIPT — all functionality below
+════════════════════════════════════════════════════ -->
+    <script src="script.js"></script>
+  </body>
+</html>
