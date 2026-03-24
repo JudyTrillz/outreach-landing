@@ -1,6 +1,6 @@
 (function () {
   try {
-    let BOOKING_LINK = "https://calendly.com/judy-strategist/free-booking-audit";
+    const BOOKING_LINK = "https://calendly.com/judy-strategist/free-booking-audit";
 
     function trackEvent(name) {
       if (window.console) console.log("Event:", name);
@@ -19,7 +19,7 @@
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener("click", function (e) {
-        let target = document.querySelector(this.getAttribute("href"));
+        const target = document.querySelector(this.getAttribute("href"));
         if (target) {
           e.preventDefault();
           target.scrollIntoView({ behavior: "smooth" });
@@ -39,7 +39,7 @@
     );
 
     // Reveal animations
-    let observer = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -54,8 +54,8 @@
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
     // Exit modal (safe guards added)
-    let overlay = document.getElementById("exit-modal-overlay");
-    let closeBtn = document.getElementById("modal-close-btn");
+    const overlay = document.getElementById("exit-modal-overlay");
+    const closeBtn = document.getElementById("modal-close-btn");
 
     if (overlay && closeBtn) {
       document.addEventListener("mouseleave", (e) => {
@@ -76,4 +76,34 @@
   } catch (err) {
     console.warn("Script error safely handled:", err);
   }
+
+  //Email js functionality
+  const form = document.getElementById("exit-modal-form-view");
+  const status = document.getElementById("exit-modal-success");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const templateParams = {
+      name: document.getElementById("name").value,
+      email: document.getElementById("email").value,
+      link: document.getElementById("link").value,
+    };
+
+    emailjs.send("service_mixo6yc", "template_0lcs83x", templateParams).then(
+      () => {
+        status.style.display = "block";
+        form.reset();
+        const overlay = document.getElementById("exit-modal-overlay");
+
+        setTimeout(() => {
+          overlay.classList.remove("active");
+        }, 5000);
+      },
+      (err) => {
+        console.error("Failed to send:", err);
+        status.textContent = "Oops! Something went wrong. Try again.";
+      },
+    );
+  });
 })();

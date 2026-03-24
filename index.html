@@ -21,7 +21,7 @@
         <button class="modal-close" id="modal-close-btn" aria-label="Close">
           &times;
         </button>
-        <div id="exit-modal-form-view">
+        <form id="exit-modal-form-view">
           <p class="modal-label">Before you go</p>
           <h2 class="modal-headline" id="modal-headline">Get a free booking breakdown</h2>
           <p class="modal-body">
@@ -30,21 +30,27 @@
           </p>
           <input
             class="modal-field"
-            id="modal-name"
+            id="name"
             type="text"
             placeholder="Your name"
             autocomplete="name" />
           <input
             class="modal-field"
-            id="modal-email"
+            id="email"
             type="email"
             placeholder="Your email address"
             autocomplete="email" />
+          <input
+            class="modal-field"
+            id="link"
+            type="url"
+            placeholder="Your business URL"
+            autocomplete="" />
           <button class="modal-submit" id="modal-submit-btn">
             Send me the breakdown
           </button>
           <p class="modal-reassurance">No spam. No pressure. Unsubscribe any time.</p>
-        </div>
+        </form>
         <div id="exit-modal-success">
           <div class="success-icon">✓</div>
           <p>Got it. We'll be in touch shortly with your breakdown.</p>
@@ -94,8 +100,7 @@
             </div>
 
             <h1 class="headline mt-6 mb-6 fade-in delay-2">
-              Gold Coast med spas are<br />
-              generating enquiries.<br />
+              Gold Coast med spas are generating enquiries.<br />
               <span class="highlight">Most of them are never turning into revenue.</span>
             </h1>
 
@@ -725,14 +730,24 @@
     <footer class="page-footer">
       <span class="footer-logo">Judy | Booking System</span>
       <span class="footer-note"
-        >© <span class="footer-note_date">2025</span> Judy | Booking System. Gold Coast,
-        Australia.</span
-      >
+        >© <span class="footer-note_date">2025</span> Judy | Booking System.
+      </span>
     </footer>
 
     <!-- ════════════════════════════════════════════════════
      JAVASCRIPT — all functionality below
 ════════════════════════════════════════════════════ -->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script type="text/javascript">
+      (function () {
+        emailjs.init({
+          publicKey: "m0drClpyC07IohQoB",
+        });
+      })();
+    </script>
     <script src="script.js"></script>
   </body>
 </html>
